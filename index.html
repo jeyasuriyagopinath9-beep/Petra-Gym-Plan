@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Petra's Plan 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f0d0d; --surface:#1a1717; --surface2:#221e1e;
+    --rose:#c9907a; --rose-light:#e8b4a0; --rose-dim:#7a4a3a;
+    --gold:#d4a96a; --text:#f0ebe8; --muted:#8a7e7a;
+    --border:#2e2828; --green:#7abf9a; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden}
+
+  .header{padding:48px 24px 16px;text-align:center;position:relative;overflow:hidden}
+  .header::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:320px;height:320px;background:radial-gradient(circle,rgba(201,144,122,0.15) 0%,transparent 70%);pointer-events:none}
+  .eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+  .header h1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;line-height:1.1}
+  .header h1 em{font-style:italic;color:var(--rose-light)}
+  .header-sub{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:1px}
+
+  .goals-section{padding:16px 20px 4px}
+  .goals-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+  .goals-card::after{content:'';position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle at top right,rgba(201,144,122,0.09),transparent 60%);pointer-events:none}
+  .card-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .phase-box{background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--border)}
+  .phase-box.p1{border-color:rgba(201,144,122,0.45)}
+  .phase-box.p2{border-color:rgba(212,169,106,0.35)}
+  .phase-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+  .phase-box.p1 .phase-tag{color:var(--rose)}
+  .phase-box.p2 .phase-tag{color:var(--gold)}
+  .phase-weight{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300}
+  .phase-box.p1 .phase-weight{color:var(--rose-light)}
+  .phase-box.p2 .phase-weight{color:var(--gold)}
+  .phase-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .phase-bf{font-size:11px;margin-top:5px;font-weight:500}
+  .phase-box.p1 .phase-bf{color:var(--rose)}
+  .phase-box.p2 .phase-bf{color:var(--gold)}
+  .feel-note{font-size:11px;color:var(--muted);text-align:center;font-style:italic;line-height:1.6;margin-bottom:16px;padding:0 4px}
+  .feel-note strong{color:var(--rose-light);font-style:normal}
+  .macro-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+  .macro-chip{background:var(--surface2);border-radius:10px;padding:10px;text-align:center;border:1px solid transparent}
+  .macro-chip.pri{border-color:rgba(201,144,122,0.35)}
+  .macro-star{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:2px}
+  .macro-val{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--rose-light);display:block}
+  .macro-chip:not(.pri) .macro-val{color:var(--muted);font-size:20px}
+  .macro-lbl{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px;display:block}
+  .macro-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+
+  .tab-bar{display:flex;padding:16px 20px 0;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px}
+  .tab-bar::-webkit-scrollbar{display:none}
+  .tab{flex-shrink:0;padding:10px 18px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all 0.2s;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
+  .tab.active{background:var(--rose);border-color:var(--rose);color:white}
+
+  .panel{display:none;padding:0 20px 130px}
+  .panel.active{display:block;animation:fadeUp 0.25s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:4px}
+  .section-sub{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+  .section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:14px;margin-top:4px}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .chip{padding:5px 12px;border-radius:99px;background:rgba(201,144,122,0.1);border:1px solid rgba(201,144,122,0.2);font-size:11px;color:var(--rose-light);letter-spacing:0.5px}
+  .chip.green{background:rgba(122,191,154,0.1);border-color:rgba(122,191,154,0.25);color:var(--green)}
+  .chip.gold{background:rgba(212,169,106,0.1);border-color:rgba(212,169,106,0.25);color:var(--gold)}
+
+  .day-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+  .day-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,144,122,0.1);min-height:64px}
+  .day-header-left{display:flex;align-items:center;gap:12px}
+  .day-badge{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--rose-dim),var(--rose));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;color:white;flex-shrink:0}
+  .day-name{font-size:15px;font-weight:500}
+  .day-focus{font-size:11px;color:var(--rose);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+  .day-chevron{color:var(--muted);font-size:18px;transition:transform 0.25s}
+  .day-card.open .day-chevron{transform:rotate(180deg)}
+  .day-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border)}
+  .day-card.open .day-body{display:block}
+
+  .exercise-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .exercise-item{background:var(--surface2);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+  .ex-icon{width:34px;height:34px;border-radius:8px;background:rgba(201,144,122,0.1);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+  .ex-name{font-size:14px;font-weight:500;margin-bottom:3px}
+  .ex-sets{font-size:12px;color:var(--rose-light);margin-bottom:3px}
+  .ex-note{font-size:11px;color:var(--muted);line-height:1.55}
+  .badge{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:3px 8px;font-size:10px;margin-top:6px;letter-spacing:0.5px}
+  .badge-gold{background:rgba(212,169,106,0.1);border:1px solid rgba(212,169,106,0.25);color:var(--gold)}
+  .badge-green{background:rgba(122,191,154,0.1);border:1px solid rgba(122,191,154,0.25);color:var(--green)}
+  .finisher-block{margin-top:16px;border-top:1px dashed rgba(201,144,122,0.3);padding-top:14px}
+  .finisher-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:10px}
+
+  .info-box{background:linear-gradient(135deg,rgba(201,144,122,0.07),rgba(122,191,154,0.04));border:1px solid rgba(201,144,122,0.18);border-radius:var(--radius);padding:16px;margin-bottom:16px;font-size:13px;color:var(--muted);line-height:1.7}
+  .info-box strong{color:var(--rose-light);font-weight:500}
+  .meal-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:13px}
+  .meal-card.pri-p{border-color:rgba(201,144,122,0.4)}
+  .meal-card.pri-f{border-color:rgba(212,169,106,0.35)}
+  .meal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .meal-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300}
+  .meal-name.rose{color:var(--rose-light)}
+  .meal-name.gold{color:var(--gold)}
+  .meal-time{font-size:11px;color:var(--muted);letter-spacing:1px}
+  .meal-items{display:flex;flex-direction:column;gap:7px}
+  .meal-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:8px}
+  .mi-name{font-size:13px}
+  .mi-macro{font-size:11px;color:var(--rose);white-space:nowrap;margin-left:8px}
+  .meal-sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+
+  .tip-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+  .tip-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+  .tip-title{font-size:14px;font-weight:500;margin-bottom:5px}
+  .tip-text{font-size:13px;color:var(--muted);line-height:1.65}
+  .tip-text strong{color:var(--rose-light);font-weight:500}
+  .divider{height:1px;background:var(--border);margin:20px 0}
+
+  .bf-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .bf-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .bf-card.hi{border-color:rgba(201,144,122,0.5);background:rgba(201,144,122,0.05)}
+  .bf-card.hi2{border-color:rgba(212,169,106,0.4);background:rgba(212,169,106,0.04)}
+  .bf-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .bf-range{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:4px}
+  .bf-name{font-size:12px;font-weight:500;margin-bottom:3px}
+  .bf-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,13,13,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;padding:8px 0 env(safe-area-inset-bottom,20px);z-index:9999}
+  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:10px 4px;min-height:60px;border:none;background:none;outline:none;-webkit-appearance:none;-webkit-tap-highlight-color:rgba(201,144,122,0.2);touch-action:manipulation;text-decoration:none;color:inherit}
+  .nav-icon{font-size:20px;line-height:1;pointer-events:none}
+  .nav-label{font-size:9px;letter-spacing:0.3px;color:var(--muted);transition:color 0.15s;pointer-events:none}
+  .nav-item.active .nav-label{color:var(--rose)}
+  .nav-dot{width:4px;height:4px;border-radius:99px;background:var(--rose);opacity:0;transition:opacity 0.15s;pointer-events:none}
+  .nav-item.active .nav-dot{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Petra's Personal Plan</div>
+  <h1>Train. Eat. <em>Thrive.</em></h1>
+  <div class="header-sub">176 cm · 70 kg start · Built for you 🌸</div>
+</div>
+
+<div class="goals-section">
+  <div class="goals-card">
+    <div class="card-label">Your Goals</div>
+    <div class="phase-grid">
+      <div class="phase-box p1">
+        <div class="phase-tag">Phase 1</div>
+        <div class="phase-weight">~68 kg</div>
+        <div class="phase-desc">Moderate muscle · hormonal balance</div>
+        <div class="phase-bf">~25% body fat</div>
+      </div>
+      <div class="phase-box p2">
+        <div class="phase-tag">Phase 2</div>
+        <div class="phase-weight">~72 kg</div>
+        <div class="phase-desc">High muscle mass · athletic build</div>
+        <div class="phase-bf">~22% body fat</div>
+      </div>
+    </div>
+    <div class="feel-note">Loose guides only — focus on how you <strong>feel, move & perform</strong>, not just the number 🌸</div>
+    <div class="macro-row">
+      <div class="macro-chip pri">
+        <span class="macro-star">★ Priority</span>
+        <span class="macro-val">154g</span>
+        <span class="macro-lbl">Protein / day</span>
+      </div>
+      <div class="macro-chip">
+        <span class="macro-val">70g</span>
+        <span class="macro-lbl">Healthy Fats</span>
+      </div>
+      <div class="macro-chip">
+        <span class="macro-val">210g</span>
+        <span class="macro-lbl">Carbs</span>
+      </div>
+    </div>
+    <div class="macro-note">≈ 2,100 kcal/day · Based on 70 kg · Protein &amp; fats are your two non-negotiables</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="switchTab('workout',this)">💪 Workouts</button>
+  <button class="tab" onclick="switchTab('nutrition',this)">🥗 Nutrition</button>
+  <button class="tab" onclick="switchTab('bodyfat',this)">📊 Body Fat</button>
+  <button class="tab" onclick="switchTab('stretch',this)">🧘 Stretch</button>
+  <button class="tab" onclick="switchTab('benefits',this)">✨ Benefits</button>
+  <button class="tab" onclick="switchTab('tips',this)">💡 Tips</button>
+</div>
+
+<!-- ══════════ WORKOUT ══════════ -->
+<div id="panel-workout" class="panel active">
+  <div class="section-title">Petra's 3-Day Split</div>
+  <div class="section-sub">Legs · Booty · Light Upper</div>
+  <div class="chip-row">
+    <span class="chip">🍑 Booty focus</span>
+    <span class="chip green">🦵 Knee-safe</span>
+    <span class="chip gold">🤲 Wrist-safe</span>
+    <span class="chip">🏋️ Machines</span>
+  </div>
+
+  <!-- DAY A -->
+  <div class="day-card" id="dayA">
+    <div class="day-header" onclick="toggleDay('dayA')">
+      <div class="day-header-left">
+        <div class="day-badge">A</div>
+        <div>
+          <div class="day-name">Day A — Glutes & Hamstrings</div>
+          <div class="day-focus">Hip thrust · RDL · Abductor finisher</div>
+        </div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item">
+          <div class="ex-icon">🍑</div>
+          <div>
+            <div class="ex-name">Hip Thrust — Machine or Barbell</div>
+            <div class="ex-sets">4 sets × 10–12 reps</div>
+            <div class="ex-note">The #1 glute builder. Drive through heels, squeeze hard at top and hold 1 sec. Chin tucked, ribs down. This is the main event — go progressively heavier over time.</div>
+            <span class="badge badge-green">✅ Wrist-safe · Knee-safe</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🦵</div>
+          <div>
+            <div class="ex-name">Romanian Deadlift — Machine or DB</div>
+            <div class="ex-sets">3 sets × 10 reps</div>
+            <div class="ex-note">Hinge at hips, feel the deep hamstring stretch. Bar stays close to legs. Slow on the way down — the eccentric is where muscle is built.</div>
+            <span class="badge badge-gold">⚠️ Use wrist straps</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🔄</div>
+          <div>
+            <div class="ex-name">Lying Leg Curl — Machine</div>
+            <div class="ex-sets">3 sets × 12 reps</div>
+            <div class="ex-note">Full range of motion, controlled descent. Strong hamstrings stabilise the knee from behind — essential for long-term knee health.</div>
+            <span class="badge badge-green">✅ Wrist-safe · Knee-safe</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🦶</div>
+          <div>
+            <div class="ex-name">Cable Glute Kickback</div>
+            <div class="ex-sets">3 sets × 15 reps each side</div>
+            <div class="ex-note">Ankle cuff on cable. Kick back and up, squeeze the glute hard at the top, hold 1 sec. Excellent glute max isolation.</div>
+            <span class="badge badge-green">✅ Wrist-safe</span>
+          </div>
+        </div>
+      </div>
+      <div class="finisher-block">
+        <div class="finisher-title">🍑 Booty Finisher — Every Leg Session</div>
+        <div class="exercise-list" style="margin-top:0">
+          <div class="exercise-item">
+            <div class="ex-icon">↔️</div>
+            <div>
+              <div class="ex-name">Seated Hip Abduction Machine</div>
+              <div class="ex-sets">3 sets × 20 reps</div>
+              <div class="ex-note">Push knees out against the pads slowly and with control. Burns out glute medius — the muscle that shapes the outer hip and protects the knee. End every leg day with this.</div>
+              <span class="badge badge-green">✅ Wrist-safe · Knee-safe</span>
+            </div>
+          </div>
+          <div class="exercise-item">
+            <div class="ex-icon">🟣</div>
+            <div>
+              <div class="ex-name">Cable Hip Abduction — Standing</div>
+              <div class="ex-sets">2 sets × 15 reps each side</div>
+              <div class="ex-note">Ankle cuff, kick leg out to the side. Targets the outer glute for that round shape. Hold the cable machine frame lightly with left hand only.</div>
+              <span class="badge badge-green">✅ Wrist-safe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY B -->
+  <div class="day-card" id="dayB">
+    <div class="day-header" onclick="toggleDay('dayB')">
+      <div class="day-header-left">
+        <div class="day-badge">B</div>
+        <div>
+          <div class="day-name">Day B — Quads & Full Lower</div>
+          <div class="day-focus">Leg press · Extensions · Abductor finisher</div>
+        </div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item">
+          <div class="ex-icon">🏔️</div>
+          <div>
+            <div class="ex-name">Leg Press Machine</div>
+            <div class="ex-sets">4 sets × 12 reps</div>
+            <div class="ex-note">Feet mid-to-high on platform to shift load toward glutes. Never lock out knees at the top. 3-second slow descent.</div>
+            <span class="badge badge-gold">⚠️ Stop before full knee lockout</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🦵</div>
+          <div>
+            <div class="ex-name">Leg Extension Machine</div>
+            <div class="ex-sets">3 sets × 15 reps</div>
+            <div class="ex-note">Light-to-moderate weight. Builds VMO (inner quad) — critical for knee support and stability. Squeeze hard at top, lower slowly. Start lighter and build up.</div>
+            <span class="badge badge-green">✅ Wrist-safe · Start light</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🍑</div>
+          <div>
+            <div class="ex-name">Smith Machine Sumo Squat</div>
+            <div class="ex-sets">3 sets × 12 reps</div>
+            <div class="ex-note">Wide stance, toes out. The Smith machine controls bar path — no wrist strain. Sit back into it and feel the glutes load. Squat to parallel, no deeper.</div>
+            <span class="badge badge-green">✅ Wrist-safe on Smith</span>
+            <span class="badge badge-gold">⚠️ Parallel only</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🚶</div>
+          <div>
+            <div class="ex-name">Reverse Lunge — Smith Machine</div>
+            <div class="ex-sets">3 sets × 10 reps each leg</div>
+            <div class="ex-note">Step backward — far easier on the knees than a forward lunge. Smith machine keeps you stable. Front knee stays behind toes at all times.</div>
+            <span class="badge badge-green">✅ Easier on knees than forward lunge</span>
+          </div>
+        </div>
+      </div>
+      <div class="finisher-block">
+        <div class="finisher-title">🍑 Booty Finisher — Every Leg Session</div>
+        <div class="exercise-list" style="margin-top:0">
+          <div class="exercise-item">
+            <div class="ex-icon">↔️</div>
+            <div>
+              <div class="ex-name">Seated Hip Abduction Machine</div>
+              <div class="ex-sets">3 sets × 20 reps</div>
+              <div class="ex-note">Every single leg day ends here. Consistency on this exercise is what builds the outer hip shape over weeks and months.</div>
+              <span class="badge badge-green">✅ Wrist-safe · Knee-safe</span>
+            </div>
+          </div>
+          <div class="exercise-item">
+            <div class="ex-icon">🛋️</div>
+            <div>
+              <div class="ex-name">Glute Bridge — Bodyweight or Plate</div>
+              <div class="ex-sets">3 sets × 20 reps</div>
+              <div class="ex-note">Lie on back, feet flat, drive hips up and squeeze. Add a weight plate on hips once bodyweight is easy. Zero wrist involvement.</div>
+              <span class="badge badge-green">✅ Fully wrist-safe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY C -->
+  <div class="day-card" id="dayC">
+    <div class="day-header" onclick="toggleDay('dayC')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a4a6a,#6a80a0)">C</div>
+        <div>
+          <div class="day-name">Day C — Light Upper Body</div>
+          <div class="day-focus">Chill day · Pull · Push (optional) · Arms</div>
+        </div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="info-box" style="margin-top:14px">
+        Easy, enjoyable day — <strong>not heavy, not exhausting.</strong> 4 exercises max, all machines. Because you have naturally wider shoulders we skip anything that adds shoulder width. Focus is a little back, a little arms, and that's it. Leave the gym feeling good 🌸
+      </div>
+      <div class="exercise-list">
+        <div class="exercise-item">
+          <div class="ex-icon">🏋️</div>
+          <div>
+            <div class="ex-name">Lat Pulldown Machine</div>
+            <div class="ex-sets">3 sets × 12 reps</div>
+            <div class="ex-note">Pull bar to upper chest, squeeze shoulder blades together at bottom. Builds back and posture — not shoulder width. Moderate weight only.</div>
+            <span class="badge badge-green">✅ Wrist-safe</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">🫸</div>
+          <div>
+            <div class="ex-name">Chest Press Machine — Optional</div>
+            <div class="ex-sets">3 sets × 12 reps · Light weight</div>
+            <div class="ex-note">Machine only — no dumbbells or barbell. Keeps wrists safe. Skip entirely if the wrist feels off that day. This is truly optional — don't force it.</div>
+            <span class="badge badge-gold">⚠️ Optional · Skip if wrist is sore</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">💪</div>
+          <div>
+            <div class="ex-name">Hammer Curl — Dumbbells</div>
+            <div class="ex-sets">3 sets × 12 reps</div>
+            <div class="ex-note">Neutral grip (thumbs up). Safe for the right wrist and builds bicep and forearm together. Slow controlled descent.</div>
+            <span class="badge badge-green">✅ Neutral wrist · Safe</span>
+          </div>
+        </div>
+        <div class="exercise-item">
+          <div class="ex-icon">⬇️</div>
+          <div>
+            <div class="ex-name">Tricep Pushdown — Cable Rope</div>
+            <div class="ex-sets">3 sets × 15 reps</div>
+            <div class="ex-note">Rope keeps wrists neutral throughout. Elbows pinned at sides, push down and slightly apart at bottom. Light and clean.</div>
+            <span class="badge badge-green">✅ Wrist-safe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NUTRITION ══════════ -->
+<div id="panel-nutrition" class="panel">
+  <div class="section-title">Fuel Your Body</div>
+  <div class="section-sub">Gentle · Nourishing · Flexible</div>
+
+  <div class="info-box">
+    No calorie counting. No obsessing. Your two non-negotiables are <strong>protein at every meal</strong> and <strong>healthy fats every single day.</strong> They build muscle, support hormones, protect joints, and stabilise mood. Carbs are fuel and absolutely welcome. If weight isn't moving after 2 weeks, add more protein and fats first — not just carbs.
+  </div>
+
+  <div class="meal-card pri-p">
+    <div class="meal-header">
+      <div class="meal-name rose">★ Protein — Every Meal</div>
+      <div class="meal-time">Your #1 priority</div>
+    </div>
+    <div class="meal-sub">Aim for a palm-sized portion of protein at every meal. These are your best sources:</div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🍗 Chicken breast / turkey</span><span class="mi-macro">~31g / 100g</span></div>
+      <div class="meal-item"><span class="mi-name">🐟 Salmon / tuna / white fish</span><span class="mi-macro">~25g / 100g</span></div>
+      <div class="meal-item"><span class="mi-name">🥚 Whole eggs (keep the yolk!)</span><span class="mi-macro">~6g each</span></div>
+      <div class="meal-item"><span class="mi-name">🧀 Greek yogurt / cottage cheese</span><span class="mi-macro">~10–17g / 100g</span></div>
+      <div class="meal-item"><span class="mi-name">🫘 Lentils / chickpeas / edamame</span><span class="mi-macro">~9g / 100g</span></div>
+      <div class="meal-item"><span class="mi-name">🥩 Lean beef / lamb</span><span class="mi-macro">~26g / 100g</span></div>
+      <div class="meal-item"><span class="mi-name">🥛 Casein shake or cottage cheese before bed</span><span class="mi-macro">slow overnight protein</span></div>
+    </div>
+  </div>
+
+  <div class="meal-card pri-f">
+    <div class="meal-header">
+      <div class="meal-name gold">★ Healthy Fats — Daily</div>
+      <div class="meal-time">Non-negotiable</div>
+    </div>
+    <div class="meal-sub">Healthy fats support hormonal function, absorb fat-soluble vitamins, lubricate joints, and keep you full and satiated. Do not fear or skip them.</div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🥑 Avocado (½–1 per day)</span><span class="mi-macro">hormones + skin</span></div>
+      <div class="meal-item"><span class="mi-name">🫒 Olive oil (drizzle on everything)</span><span class="mi-macro">anti-inflammatory</span></div>
+      <div class="meal-item"><span class="mi-name">🐟 Fatty fish 3× per week</span><span class="mi-macro">omega-3 · joints</span></div>
+      <div class="meal-item"><span class="mi-name">🥜 Nuts & nut butters (handful)</span><span class="mi-macro">energy + fats</span></div>
+      <div class="meal-item"><span class="mi-name">🥚 Egg yolks — don't skip!</span><span class="mi-macro">vitamin D + fats</span></div>
+      <div class="meal-item"><span class="mi-name">🌻 Seeds: flax, chia, pumpkin</span><span class="mi-macro">omega-3 + minerals</span></div>
+    </div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-name">Breakfast</div><div class="meal-time">7–9 AM</div></div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🥚 3 whole eggs + toast + avocado</span><span class="mi-macro">~30g protein</span></div>
+      <div class="meal-item"><span class="mi-name">🫐 Greek yogurt + berries + granola</span><span class="mi-macro">~20g protein</span></div>
+      <div class="meal-item"><span class="mi-name">☕ Coffee or tea</span><span class="mi-macro">—</span></div>
+    </div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-name">Lunch</div><div class="meal-time">12–2 PM</div></div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🍗 Chicken / salmon / tofu</span><span class="mi-macro">~40g protein</span></div>
+      <div class="meal-item"><span class="mi-name">🍚 Rice / quinoa / sweet potato</span><span class="mi-macro">~50g carbs</span></div>
+      <div class="meal-item"><span class="mi-name">🥗 Salad with olive oil dressing</span><span class="mi-macro">fats + fiber</span></div>
+    </div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-name">Pre-Workout Snack</div><div class="meal-time">~1 hr before gym</div></div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🍌 Banana + peanut butter</span><span class="mi-macro">energy + fats</span></div>
+      <div class="meal-item"><span class="mi-name">🍚 Rice cakes + cottage cheese</span><span class="mi-macro">~15g protein</span></div>
+    </div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-name">Dinner</div><div class="meal-time">6–8 PM</div></div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🥩 Lean beef / turkey / eggs / legumes</span><span class="mi-macro">~35g protein</span></div>
+      <div class="meal-item"><span class="mi-name">🥔 Potato / pasta / lentils</span><span class="mi-macro">~40g carbs</span></div>
+      <div class="meal-item"><span class="mi-name">🥦 Roasted veg + olive oil</span><span class="mi-macro">fats + fiber</span></div>
+    </div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-name">Evening Snack</div><div class="meal-time">Optional · before bed</div></div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="mi-name">🧀 Cottage cheese or casein shake</span><span class="mi-macro">overnight protein</span></div>
+      <div class="meal-item"><span class="mi-name">🍫 1–2 squares dark chocolate</span><span class="mi-macro">you deserve it 🌸</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BODY FAT ══════════ -->
+<div id="panel-bodyfat" class="panel">
+  <div class="section-title">Body Fat & Women</div>
+  <div class="section-sub">What's normal · Why it matters · Your goal</div>
+
+  <div class="info-box">
+    Body fat is <strong>not your enemy</strong> — it is essential for health, hormones, and vitality. Women need significantly more body fat than men by design. Too little is just as harmful as too much. Understanding this helps you set goals that genuinely serve your health, not just a number.
+  </div>
+
+  <div class="section-label">Body Fat % Ranges for Women</div>
+
+  <div class="bf-row">
+    <div class="bf-card">
+      <div class="bf-label" style="color:#e08080">Essential Fat</div>
+      <div class="bf-range" style="color:#e08080">10–13%</div>
+      <div class="bf-name">Minimum for life</div>
+      <div class="bf-desc">Protects organs. Hormones stop functioning below this. Not a goal — a floor.</div>
+    </div>
+    <div class="bf-card">
+      <div class="bf-label" style="color:var(--gold)">Athletic</div>
+      <div class="bf-range" style="color:var(--gold)">14–20%</div>
+      <div class="bf-name">Competitor lean</div>
+      <div class="bf-desc">Very lean and muscular. Periods may become irregular. High energy output required.</div>
+    </div>
+  </div>
+
+  <div class="bf-row">
+    <div class="bf-card hi">
+      <div class="bf-label" style="color:var(--rose)">Fit ★ Phase 1 Goal</div>
+      <div class="bf-range" style="color:var(--rose-light)">21–25%</div>
+      <div class="bf-name">Healthy & toned</div>
+      <div class="bf-desc">Visible muscle tone, excellent hormonal function, sustainable energy. <strong>Petra's Phase 1 target.</strong> Optimal for everything.</div>
+    </div>
+    <div class="bf-card hi2">
+      <div class="bf-label" style="color:var(--gold)">Strong ★ Phase 2</div>
+      <div class="bf-range" style="color:var(--gold)">22–27%</div>
+      <div class="bf-name">Athletic & curvy</div>
+      <div class="bf-desc">Higher muscle mass, full hormones, looks strong and shapely. Where the big booty goal lives.</div>
+    </div>
+  </div>
+
+  <div class="bf-row">
+    <div class="bf-card">
+      <div class="bf-label" style="color:var(--muted)">Average</div>
+      <div class="bf-range" style="color:var(--muted)">25–31%</div>
+      <div class="bf-name">Healthy average</div>
+      <div class="bf-desc">Perfectly healthy for most women. Normal for a non-training adult.</div>
+    </div>
+    <div class="bf-card">
+      <div class="bf-label" style="color:var(--muted)">Above range</div>
+      <div class="bf-range" style="color:var(--muted)">32%+</div>
+      <div class="bf-name">Worth addressing</div>
+      <div class="bf-desc">Increased metabolic risk. Training and good nutrition moves you here naturally — no crash diets needed.</div>
+    </div>
+  </div>
+
+  <div class="tip-card" style="margin-top:4px">
+    <div class="tip-icon">🧬</div>
+    <div>
+      <div class="tip-title">Why women need more body fat than men</div>
+      <div class="tip-text">Women carry essential fat in breast tissue, the uterus, and around organs for reproductive function. The female body <strong>requires fat to produce oestrogen.</strong> Drop too low and periods stop, bones weaken, mood crashes, and libido disappears. 25% is not just acceptable — it is optimal.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">⚗️</div>
+    <div>
+      <div class="tip-title">Body fat & hormonal function</div>
+      <div class="tip-text">Fat cells actively produce oestrogen. Too little fat means low oestrogen, which leads to irregular periods, poor sleep, anxiety, brittle bones, and low energy. <strong>The 21–25% zone is the sweet spot</strong> — full hormonal health with visible, strong muscle.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🏋️</div>
+    <div>
+      <div class="tip-title">Why the scale goes up as you build muscle</div>
+      <div class="tip-text">Muscle is denser than fat — it takes less space but weighs more. Going from 70 to 72 kg while building muscle can mean you look leaner, feel stronger, and wear the same clothes — even though the number increased. <strong>Body composition matters far more than scale weight.</strong></div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📏</div>
+    <div>
+      <div class="tip-title">How to track progress beyond the scale</div>
+      <div class="tip-text">Take a photo every 4 weeks in the same light and outfit. Notice how clothes fit around the glutes and thighs. Track strength increases in the gym. Notice energy and mood. <strong>These tell you far more than any number.</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STRETCH ══════════ -->
+<div id="panel-stretch" class="panel">
+  <div class="section-title">Stretch & Recovery Day</div>
+  <div class="section-sub">Mobility · Flexibility · Feel Good</div>
+
+  <div class="info-box">
+    Do this on any rest day — ideally once a week. Hold each stretch for <strong>30–45 seconds</strong>, breathe into it, never bounce. This is your body's thank-you session — it helps your knees, your posture, and your recovery more than most people realise.
+  </div>
+
+  <div class="day-card" id="strA">
+    <div class="day-header" onclick="toggleDay('strA')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a6a5a,#5abf9a)">1</div>
+        <div><div class="day-name">Warm-Up Flow</div><div class="day-focus">5 min · gentle first</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">🔄</div><div><div class="ex-name">Hip Circles</div><div class="ex-sets">10 each direction</div><div class="ex-note">Hands on hips, big slow circles with pelvis. Loosens the hip joint before deeper stretches.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🐱</div><div><div class="ex-name">Cat-Cow Stretch</div><div class="ex-sets">10 slow breaths</div><div class="ex-note">All fours — arch up (cat) then dip down (cow). Use fists or forearms instead of flat palms to protect the right wrist.</div><span class="badge badge-gold">⚠️ Fists or forearms</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">🌀</div><div><div class="ex-name">Ankle Circles</div><div class="ex-sets">10 each direction per foot</div><div class="ex-note">Seated or standing. Warms up calves and ankles before lower body stretches.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="strB">
+    <div class="day-header" onclick="toggleDay('strB')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a6a5a,#5abf9a)">2</div>
+        <div><div class="day-name">Glutes & Hips</div><div class="day-focus">Priority zone · 15 min</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">🍑</div><div><div class="ex-name">Pigeon Pose</div><div class="ex-sets">45 sec each side</div><div class="ex-note">From all fours, bring one knee forward toward the same wrist. Extend back leg. Let gravity sink the hips. One of the best glute stretches in existence.</div><span class="badge badge-gold">⚠️ Support on forearms</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">💺</div><div><div class="ex-name">Figure-4 Stretch (lying)</div><div class="ex-sets">45 sec each side</div><div class="ex-note">Lie on back. Cross ankle over opposite knee, pull bottom leg to chest. Glute medius and knee-support muscles. Fully wrist-safe.</div><span class="badge badge-green">✅ Wrist-safe · Great for knees</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">🦋</div><div><div class="ex-name">Butterfly Stretch</div><div class="ex-sets">45 sec</div><div class="ex-note">Feet together, knees fall out, elbows press gently on knees. Opens inner thighs and hip flexors.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🧎</div><div><div class="ex-name">Low Lunge Hip Flexor</div><div class="ex-sets">40 sec each side</div><div class="ex-note">One knee on floor, other foot forward. Gently push hips forward. Tight hip flexors pull the pelvis and worsen knee pain — this directly counters it.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="strC">
+    <div class="day-header" onclick="toggleDay('strC')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a6a5a,#5abf9a)">3</div>
+        <div><div class="day-name">Hamstrings & Legs</div><div class="day-focus">Knee health · 10 min</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">🦵</div><div><div class="ex-name">Supine Hamstring Stretch</div><div class="ex-sets">45 sec each side</div><div class="ex-note">Lie on back, loop a towel or band around one foot, extend leg to ceiling. Other leg stays flat. Zero wrist strain.</div><span class="badge badge-green">✅ Fully wrist-safe</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">🧍</div><div><div class="ex-name">Standing Quad Stretch</div><div class="ex-sets">40 sec each side</div><div class="ex-note">Hold wall with left hand. Bend knee and hold ankle with same-side hand. Keep knees together, stand tall. Essential for knee health.</div><span class="badge badge-gold">⚠️ Left hand on wall only</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">🦶</div><div><div class="ex-name">Calf Stretch — Wall</div><div class="ex-sets">40 sec each side</div><div class="ex-note">Hands on wall, one foot back, heel pressed down. Tight calves increase knee strain over time — keep them loose.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="strD">
+    <div class="day-header" onclick="toggleDay('strD')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a6a5a,#5abf9a)">4</div>
+        <div><div class="day-name">Upper Body & Cooldown</div><div class="day-focus">Posture · Spine · 10 min</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">🙆</div><div><div class="ex-name">Cross-Body Shoulder Stretch</div><div class="ex-sets">40 sec each side</div><div class="ex-note">Pull arm across chest with opposite elbow. Rear deltoid and shoulder blade. Fully wrist-safe.</div><span class="badge badge-green">✅ Wrist-safe</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">🕊️</div><div><div class="ex-name">Doorway Chest Opener</div><div class="ex-sets">45 sec</div><div class="ex-note">Forearms on doorframe, lean gently forward. Opens the chest and counters screen-time posture. Forearms only — not palms.</div><span class="badge badge-gold">⚠️ Forearms only</span></div></div>
+        <div class="exercise-item"><div class="ex-icon">🌙</div><div><div class="ex-name">Child's Pose — End Every Session</div><div class="ex-sets">60 sec</div><div class="ex-note">Kneel, sink hips to heels, arms extended or at sides. Full spine decompression. Breathe slowly and deeply. Every stretch session finishes here.</div><span class="badge badge-gold">⚠️ Arms at sides if wrist sensitive</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BENEFITS ══════════ -->
+<div id="panel-benefits" class="panel">
+  <div class="section-title">Why This Changes Everything</div>
+  <div class="section-sub">Science · Hormones · Your Future</div>
+
+  <div class="info-box">
+    Petra, building muscle isn't just about how you look. The science is clear: <strong>strength training is one of the most powerful health investments a woman can make</strong> — for your bones, hormones, mind, fertility, and the children you may one day have.
+  </div>
+
+  <div class="day-card" id="benA">
+    <div class="day-header" onclick="toggleDay('benA')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#5a4a7a,#9080c0)">🦴</div>
+        <div><div class="day-name">Bone Density & Osteoporosis</div><div class="day-focus">The most important long-term benefit</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">📉</div><div><div class="ex-name">Women lose bone mass rapidly after 30</div><div class="ex-note">Peak bone density is reached around 25–30, then naturally declines. After menopause this accelerates — up to 20% can be lost in the first 5–7 years. Osteoporosis affects 1 in 3 women over 50.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">💪</div><div><div class="ex-name">Lifting literally builds bone</div><div class="ex-note">Mechanical stress from resistance training signals the body to increase bone mineral density. Women who strength train have significantly stronger bones. You are building a stronger skeleton alongside the muscle.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🏆</div><div><div class="ex-name">Your 20s are the bone-building window</div><div class="ex-note">The more density you build now, the more you have to draw from as you age. This is a direct gift to your future self that she will be deeply grateful for.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="benB">
+    <div class="day-header" onclick="toggleDay('benB')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#5a4a7a,#9080c0)">⚗️</div>
+        <div><div class="day-name">Hormones & Mood</div><div class="day-focus">Feel better inside and out</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">😊</div><div><div class="ex-name">Endorphins, dopamine & serotonin</div><div class="ex-note">Exercise triggers a surge of feel-good chemicals. Regular strength training reduces symptoms of depression and anxiety as effectively as medication in multiple studies.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🌙</div><div><div class="ex-name">Reduced PMS symptoms</div><div class="ex-note">Regular exercise significantly reduces the severity of PMS — mood swings, cramps, bloating, fatigue. Strength training helps regulate oestrogen and progesterone fluctuations throughout the cycle.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🔥</div><div><div class="ex-name">Higher metabolism — permanently</div><div class="ex-note">Every kg of muscle burns more calories at rest than fat. Building muscle means your body uses food as fuel more efficiently — making healthy weight maintenance easier for the rest of your life.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">⚡</div><div><div class="ex-name">Stable energy all day</div><div class="ex-note">More muscle means better blood sugar regulation — no afternoon crashes, no sudden fatigue. You will feel more consistently energised throughout the day.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="benC">
+    <div class="day-header" onclick="toggleDay('benC')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#7a3a6a,#c070a0)">👶</div>
+        <div><div class="day-name">Pregnancy, Birth & Children</div><div class="day-focus">Building strength for motherhood</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">🤰</div><div><div class="ex-name">Easier, healthier pregnancy</div><div class="ex-note">Fit, strong women experience fewer complications. Strong glutes and core support the growing uterus, reduce back pain, and lower the risk of gestational diabetes.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🏋️</div><div><div class="ex-name">Easier labour & faster recovery</div><div class="ex-note">Strong pelvic floor and glutes are linked to easier labour, shorter pushing phases, and significantly faster post-birth recovery. Strong bodies bounce back.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">👧</div><div><div class="ex-name">Your children model your habits</div><div class="ex-note">Children of parents who exercise are significantly more likely to be active themselves. Building these habits now shapes how your future children see health and movement.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">💪</div><div><div class="ex-name">Motherhood is a physical sport</div><div class="ex-note">Carrying a toddler, lifting a stroller, running after small humans — the stronger you are now, the more energy and physical capacity you'll have for all of it without burning out.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="benD">
+    <div class="day-header" onclick="toggleDay('benD')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a5a7a,#6090b0)">🧠</div>
+        <div><div class="day-name">Mental Health & Confidence</div><div class="day-focus">The part nobody talks about enough</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">🪞</div><div><div class="ex-name">Body image transforms through strength</div><div class="ex-note">Women who strength train shift from viewing their body by how it looks to appreciating what it can do. One of the most powerful paths to a healthier body relationship — rooted in capability, not appearance.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🛡️</div><div><div class="ex-name">Empowering for those with a food history</div><div class="ex-note">Performance-focused exercise — where the goal is what your body can do — is considered protective and empowering for those with a history of disordered eating. Strength training teaches you to feed your body to fuel performance.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🌟</div><div><div class="ex-name">Builds unshakeable confidence</div><div class="ex-note">Every time you lift heavier, complete a hard set, or show up when you didn't feel like it — you build evidence that you are capable. That confidence transfers into every area of life.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="benE">
+    <div class="day-header" onclick="toggleDay('benE')">
+      <div class="day-header-left">
+        <div class="day-badge" style="background:linear-gradient(135deg,#3a6a3a,#60a060)">♾️</div>
+        <div><div class="day-name">Longevity & Long-Term Health</div><div class="day-focus">A gift to your future self</div></div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+    <div class="day-body">
+      <div class="exercise-list">
+        <div class="exercise-item"><div class="ex-icon">❤️</div><div><div class="ex-name">Heart health</div><div class="ex-note">Strength training lowers blood pressure, improves cholesterol, and reduces cardiovascular risk. Heart disease is the #1 killer of women worldwide — exercise is the best prevention available.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🧓</div><div><div class="ex-name">Ageing with strength & independence</div><div class="ex-note">Sedentary adults lose 3–8% of muscle per decade after 30. This leads to weakness, falls, and loss of independence in old age. Strength training completely reverses this process.</div></div></div>
+        <div class="exercise-item"><div class="ex-icon">🦵</div><div><div class="ex-name">Joint protection for life</div><div class="ex-note">Strong muscles absorb shock and protect joints. Strong glutes and quads reduce pressure through the knee cartilage significantly. Given the family history of knee problems, building strength now is the most powerful protection possible.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TIPS ══════════ -->
+<div id="panel-tips" class="panel">
+  <div class="section-title">Tips & Important Notes</div>
+  <div class="section-sub">Sleep · Recovery · Safety · Mindset</div>
+
+  <div class="section-label">😴 Sleep — Where Muscles Are Actually Built</div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🌙</div>
+    <div>
+      <div class="tip-title">Sleep is not rest — it is construction</div>
+      <div class="tip-text">The gym breaks your muscles down. Sleep is where they are rebuilt bigger and stronger. Without enough sleep, the training does almost nothing. <strong>Aim for 7–9 hours every night</strong> — this is as important as the workout itself.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">⚗️</div>
+    <div>
+      <div class="tip-title">Growth hormone is released during deep sleep</div>
+      <div class="tip-text">The primary signal to repair and build muscle tissue — growth hormone — peaks during your deepest sleep stages. Women sleeping under 6 hours build <strong>significantly less muscle</strong> than those sleeping 8 hours on the exact same programme.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">💪</div>
+    <div>
+      <div class="tip-title">Casein before bed = overnight muscle repair</div>
+      <div class="tip-text">Muscle protein synthesis peaks during sleep. A <strong>casein shake or cottage cheese before bed</strong> provides slow-drip amino acids that fuel muscle repair for 6–8 hours while you sleep. One of the best habits you can build.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📈</div>
+    <div>
+      <div class="tip-title">Poor sleep raises cortisol and stores fat</div>
+      <div class="tip-text">Cortisol (the stress hormone) promotes fat storage and breaks down muscle tissue. Even perfect nutrition and training are undermined by <strong>chronically bad sleep.</strong> Sleep is the multiplier on everything else.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🍬</div>
+    <div>
+      <div class="tip-title">Bad sleep makes healthy eating harder</div>
+      <div class="tip-text">Under-sleeping disrupts hunger hormones (ghrelin and leptin), causing <strong>intense cravings</strong> for sugar and high-calorie food. Good sleep makes eating well feel effortless. Bad sleep makes it a constant battle.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🌛</div>
+    <div>
+      <div class="tip-title">How to improve sleep quality</div>
+      <div class="tip-text">Consistent bedtime (even weekends). No screens 30 min before bed. Room cool and dark. No caffeine after 2 PM. <strong>Magnesium glycinate</strong> before bed — one of the best evidence-backed sleep aids, and also reduces muscle cramps.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">⚠️ Safety & Injury Prevention</div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🦵</div>
+    <div>
+      <div class="tip-title">Knee Pain Protocol</div>
+      <div class="tip-text">Never push through sharp knee pain. Dull soreness the day after a session is fine. If knees hurt during any exercise — stop, reduce weight, check form. <strong>Strong glutes = supported knees.</strong> That is the entire mission of this plan.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🤲</div>
+    <div>
+      <div class="tip-title">Wrist Protection</div>
+      <div class="tip-text">Use lifting straps for all pulling movements. Always keep the right wrist in a neutral position — never bent back under load. If it hurts at any point: <strong>stop immediately.</strong> No exercise is worth re-injuring a post-surgery wrist.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">🎯 Training Smart</div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🔥</div>
+    <div>
+      <div class="tip-title">Warm-Up Before Every Session</div>
+      <div class="tip-text">5–10 min: glute bridges × 15, clamshells × 15 each side, hip circles, light bike or treadmill. <strong>Activates the glutes</strong> before loading them and protects the knees. Non-negotiable every session.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🔄</div>
+    <div>
+      <div class="tip-title">Progressive Overload</div>
+      <div class="tip-text">Every 2–3 weeks, add a small amount of weight or one more rep. <strong>Small consistent increases = real muscle growth.</strong> You don't need to go heavy — just slightly heavier than last time.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🌸</div>
+    <div>
+      <div class="tip-title">On Food & Nourishment</div>
+      <div class="tip-text">This plan is about <strong>adding, not restricting.</strong> You are fuelling your body to do something incredible. There are no bad foods. Missing a meal or eating out is completely fine. Enjoy your food — it is working for you.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">💧</div>
+    <div>
+      <div class="tip-title">Hydration</div>
+      <div class="tip-text">Aim for <strong>2–2.5L of water</strong> per day, more on training days. Dehydration mimics fatigue and fake hunger signals. Keep a bottle with you at all times.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BOTTOM NAV ══ -->
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-workout" onclick="switchTab('workout',null,'nav-workout')">
+    <span class="nav-icon">💪</span><span class="nav-label">Workout</span><span class="nav-dot"></span>
+  </button>
+  <button class="nav-item" id="nav-nutrition" onclick="switchTab('nutrition',null,'nav-nutrition')">
+    <span class="nav-icon">🥗</span><span class="nav-label">Nutrition</span><span class="nav-dot"></span>
+  </button>
+  <button class="nav-item" id="nav-bodyfat" onclick="switchTab('bodyfat',null,'nav-bodyfat')">
+    <span class="nav-icon">📊</span><span class="nav-label">Body Fat</span><span class="nav-dot"></span>
+  </button>
+  <button class="nav-item" id="nav-stretch" onclick="switchTab('stretch',null,'nav-stretch')">
+    <span class="nav-icon">🧘</span><span class="nav-label">Stretch</span><span class="nav-dot"></span>
+  </button>
+  <button class="nav-item" id="nav-benefits" onclick="switchTab('benefits',null,'nav-benefits')">
+    <span class="nav-icon">✨</span><span class="nav-label">Benefits</span><span class="nav-dot"></span>
+  </button>
+  <button class="nav-item" id="nav-tips" onclick="switchTab('tips',null,'nav-tips')">
+    <span class="nav-icon">💡</span><span class="nav-label">Tips</span><span class="nav-dot"></span>
+  </button>
+</div>
+
+<script>
+  function switchTab(panelId, tabEl, navId) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    var panel = document.getElementById('panel-' + panelId);
+    if (panel) panel.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    if (tabEl) tabEl.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    var navEl = navId ? document.getElementById(navId) : document.getElementById('nav-' + panelId);
+    if (navEl) navEl.classList.add('active');
+    var map = ['workout','nutrition','bodyfat','stretch','benefits','tips'];
+    document.querySelectorAll('.tab').forEach(function(t,i){ if(map[i]===panelId) t.classList.add('active'); });
+    window.scrollTo(0,0);
+  }
+  function toggleDay(id) {
+    var card = document.getElementById(id);
+    if (card) card.classList.toggle('open');
+  }
+  // Fix iOS Safari: ensure buttons fire immediately on touch
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.nav-item').forEach(function(btn) {
+      btn.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        btn.click();
+      }, {passive: false});
+    });
+    document.querySelectorAll('.day-header').forEach(function(hdr) {
+      hdr.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        hdr.click();
+      }, {passive: false});
+    });
+    document.querySelectorAll('.tab').forEach(function(tab) {
+      tab.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        tab.click();
+      }, {passive: false});
+    });
+  });
+</script>
+</body>
+</html>
